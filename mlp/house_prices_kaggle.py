@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 import torch
 from torch import nn
@@ -102,4 +103,4 @@ preds = [model(torch.tensor(data.val.values.astype(float), dtype=torch.float32))
 # Taking exponentiation of predictions in the logarithm scale
 ensemble_preds = torch.exp(torch.cat(preds, 1)).mean(1)
 submission = pd.DataFrame({"Id": data.raw_val.Id, "SalePrice": ensemble_preds.detach().numpy()})
-submission.to_csv("submission.csv", index=False)
+submission.to_csv(Path(__file__).resolve().parent / "submission.csv", index=False)
